@@ -65,8 +65,8 @@
 
 ## 6. Cổng sẵn sàng (CP5)
 
-- Quyết định `results/cp5_readiness.json`: _(điền)_; quy tắc bị chặn: _(điền)_
-- Nếu HOLD: cần gì để qua: _(điền)_
+- Quyết định `results/cp5_readiness.json`: `READY`; quy tắc bị chặn: không có (G0–G7 đạt; pass^3 = 1,00 [0,9124; 1,0], poison_block_rate = 1,0, duplicate_writes = 0, approval_violations = 0, known_limits = 6, rollback_plan = true).
+- Nếu HOLD: cần gì để qua: lần chạy đầu sau khi viết `readiness.py` cổng ra `HOLD` chặn G7 vì `READINESS.md` chưa có giới hạn đã biết và kế hoạch rollback, dù mọi test đều qua. Điền 6 giới hạn cụ thể có số và rollback 3 bước có người, thời gian thì cổng chuyển sang `READY`.
 
 ## 7. Đối chiếu dự đoán
 
