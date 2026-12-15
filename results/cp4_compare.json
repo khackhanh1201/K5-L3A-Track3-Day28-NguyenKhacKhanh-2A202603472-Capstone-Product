@@ -6,7 +6,7 @@
     "fixed": 26,
     "broken": 0
   },
-  "mcnemar_p": 0.0,
+  "mcnemar_p": 2.9802322387695312e-08,
   "pass_hat_k_before": 0.3,
   "pass_hat_k_after": 0.95,
   "delta_pass_hat_k": 0.65,
