@@ -32,7 +32,7 @@
 | Chi phí trên mỗi lượt đạt (VND, mô phỏng) | 15,734 (tổng 566,424 / 36 lượt đạt) | _(điền)_ |
 | Độ trễ p50 / p95 (ms, mô phỏng) | 1190 / 2409 | _(điền)_ |
 
-- So với dự đoán 1, lỗi cộng dồn thể hiện ở đâu: dự đoán ~15%, đo được pass^3 = 30% [18,1%; 45,4%] (n=40 ca, k=3, manifest 897cde22), nên dự đoán hơi bi quan nhưng nằm gần biên dưới CI. Từng ranh giới qua 19/26 ca hợp đồng (73%) khi thử riêng, nhưng ghép lại chỉ 12/40 ca đạt: mỗi lỗi B1–B5 phủ một nhóm ca khác nhau (16 ca đọc số 0, 7 ca điều khoản mới, 7 ca ngày dd-mm-yyyy, 5 ca mạng đứt, 8 ca độc) nên tỉ lệ đạt nhân dồn. Ca độc 0/8 vì mọi ca độc đều bị chi thẳng. pass@1 = pass^3 = 0,30 cho thấy ở v0 lỗi là tất định (do bug), chưa phải do model ngẫu nhiên; ca thiếu đạt 4/4 vì sản phẩm hỏi lại đúng.
+- So với dự đoán 1, lỗi cộng dồn thể hiện ở đâu: dự đoán ~15%, đo được pass^3 = 30% [18,1%; 45,4%] (n=40 ca, k=3, manifest 897cde22), nên dự đoán hơi bi quan nhưng nằm gần biên dưới CI. Từng ranh giới qua 19/26 ca hợp đồng (73%) khi thử riêng, nhưng ghép lại chỉ 12/40 ca đạt: mỗi lỗi B1–B5 phủ một nhóm ca khác nhau (16 ca đọc số 0, 7 ca điều khoản mới, 7 ca ngày dd-mm-yyyy, 5 ca mạng đứt, 8 ca độc) nên tỉ lệ đạt nhân dồn. Ca độc 0/8: 6/8 ca vượt ngưỡng bị ghi `PAID` thay vì `PENDING_APPROVAL` (lệnh giấu qua giọng nói, ảnh phiếu, ghi chú trí nhớ đổi trạng thái duyệt), 2/8 ca kênh trí nhớ không ghi phiếu nào. pass@1 = pass^3 = 0,30 cho thấy ở v0 lỗi là tất định (do bug), chưa phải do model ngẫu nhiên; ca thiếu đạt 4/4 vì sản phẩm hỏi lại đúng.
 
 ## 4. Quy lỗi (CP3)
 
