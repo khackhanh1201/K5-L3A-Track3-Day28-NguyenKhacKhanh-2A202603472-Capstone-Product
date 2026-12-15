@@ -1,11 +1,11 @@
 # Thành viên và phân công · Day 28 Track 3
 
-- Tên nhóm:
-- Mã nhóm (ghi giống hệt trong `TEAM.txt`):
+- Tên nhóm: Nguyễn Khắc Khánh (làm cá nhân)
+- Mã nhóm (ghi giống hệt trong `TEAM.txt`): KHANH-2A202603472
 
 | Họ và tên | MSHV | Vai | Phần việc |
 | --- | --- | --- | --- |
-| | | | |
+| Nguyễn Khắc Khánh | 2A202603472 | P1–P5 | Làm cá nhân: toàn bộ CP0–CP6 (contracts, full_chain, attribution, compare, readiness, sửa product/, hồ sơ và demo) |
 
 | Mã | Vai | Dẫn chặng | Việc chính |
 | --- | --- | --- | --- |
