@@ -38,14 +38,14 @@
 
 | Nhãn | Bản v0 | Sau lần sửa 1 | Bản cuối |
 |---|---|---|---|
-| SENSE | _(điền)_ | _(điền)_ | _(điền)_ |
-| CONTRACT | _(điền)_ | _(điền)_ | _(điền)_ |
-| KNOW | _(điền)_ | _(điền)_ | _(điền)_ |
-| DECIDE | _(điền)_ | _(điền)_ | _(điền)_ |
-| ACT | _(điền)_ | _(điền)_ | _(điền)_ |
+| SENSE | 48 | _(điền)_ | _(điền)_ |
+| CONTRACT | 12 | _(điền)_ | _(điền)_ |
+| KNOW | 3 | _(điền)_ | _(điền)_ |
+| DECIDE | 15 | _(điền)_ | _(điền)_ |
+| ACT | 6 | _(điền)_ | _(điền)_ |
 
-- `first_fix` của bản v0 = _(điền)_. Nhóm có theo không, vì sao: _(điền)_
-- Một lỗi bị lỗi phía trước che, chỉ lộ ra sau khi sửa: _(điền)_
+- `first_fix` của bản v0 = `SENSE`. Nhóm có theo không, vì sao: có. Trên 84 lượt trượt (120 lượt, manifest 897cde22), SENSE chiếm 48 lượt với chi phí sửa 1 → điểm 48/1 = 48, bỏ xa CONTRACT 12/1, ACT 6/1, DECIDE 15/3 = 5, KNOW 3/2 = 1,5. SENSE cũng đứng đầu dòng chảy dữ liệu nên còn che các lỗi phía sau; sửa nó trước thì bảng nhãn sau đó mới phản ánh đúng các lỗi còn lại.
+- Một lỗi bị lỗi phía trước che, chỉ lộ ra sau khi sửa: B3 (điều khoản mới, `knowledge.py`). Slice có 7 ca `new_policy` nhưng bản v0 chỉ ghi 3 lượt KNOW (ca độc C-009). Các ca thường C-008, C-015, C-034, C-036 vừa có `new_policy` vừa có mã đọc số 0 nên đều bị gắn SENSE; sau khi sửa B1 các lượt này dự kiến chuyển sang KNOW. Tương tự C-015 còn có `timeout` (B4) bị SENSE che, và C-008 có thêm ngày dd-mm-yyyy (B5).
 
 ## 5. Sửa lỗi và so có cặp (CP4)
 
