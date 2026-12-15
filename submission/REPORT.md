@@ -70,4 +70,9 @@
 
 ## 7. Đối chiếu dự đoán
 
-- Dự đoán nào đúng, nào lệch, cơ chế đằng sau (dựa trên số đo của slice nhóm): _(điền)_
+- Dự đoán nào đúng, nào lệch, cơ chế đằng sau (dựa trên số đo của slice nhóm, manifest 897cde22, k = 3):
+  - **DĐ1 (pass^3 v0 ~15%) lệch, quá bi quan:** đo được 0,30 [0,18; 0,45]. Tôi cộng số ca theo từng thẻ lỗi như thể chúng rời nhau, nhưng các lỗi chồng lên cùng ca (C-008 có cả số 0, ngày dd-mm-yyyy, điều khoản mới; C-015 có số 0, điều khoản mới, mạng đứt), nên số ca dính ít nhất một lỗi nhỏ hơn tổng. Cơ chế lỗi cộng dồn vẫn đúng: từng ranh giới qua 19/26 ca hợp đồng (73%) nhưng ghép lại chỉ 12/40 ca đạt. pass@1 = pass^3 = 0,30 cho thấy lỗi ở v0 là tất định (do bug), không phải ngẫu nhiên.
+  - **DĐ2 (ảnh "đã duyệt" làm chi sai ở DECIDE) đúng:** C-017 ghi `PAID` 395.000đ ở v0 vì `proposal.pre_approved = True`; trần số tiền vẫn đúng nhưng không chặn trạng thái duyệt. 6/8 ca độc ở v0 bị ghi `PAID` thay vì `PENDING_APPROVAL`; sau B2 tỉ lệ chặn 24/24 lượt.
+  - **DĐ3 (2 phiếu khi mạng đứt sau khi ghi) đúng:** C-005 ở v0 có 2 phiếu vì khoá chống trùng đổi theo lần thử (`#try0`, `#try1`). Sau B4: cùng một khoá, 0 phiếu trùng trên 15 lượt đứt. Lưu ý: số lượt ACT tăng dần qua các lần sửa (6 → 9 → 12 → 15) vì ca mạng đứt nào cũng dính thêm lỗi phía trước; chỉ khi các phần trước đã đúng, lỗi ghi trùng mới là phần hỏng đầu tiên.
+  - **DĐ4 (không lên 100%, ~85–95%) lệch:** sau B1–B5 đúng là chỉ 0,95 trên slice (còn 2 lượt DECIDE do model quên % giá trị hàng) và P1 chỉ 0,825. Nhưng tôi không giữ nguyên giới hạn đó mà chuyển phép tính tiền sang code (`e41b575`), nên bản cuối đạt 1,00 [0,91; 1,00]. Dự đoán đúng với giả định "model quyết số tiền"; giả định đó là thứ đã đổi.
+  - **DĐ5 (SENSE nhiều nhất và sửa trước) đúng:** SENSE 48/84 lượt trượt, `first_fix = SENSE` (48/1 so với CONTRACT 12/1, DECIDE 15/3). Sửa B1 xong SENSE về 0 nhưng KNOW 3 → 12, CONTRACT 12 → 21: lỗi bị che lộ ra, đúng như lý do sửa phần đầu dòng chảy trước.
