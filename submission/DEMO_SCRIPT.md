@@ -31,4 +31,6 @@ python run.py all
 ## Video dự phòng
 
 <!-- Link video quay nhịp 2 và nhịp 3 (Drive/YouTube không công khai...). -->
-_(điền)_
+https://drive.google.com/drive/folders/1DYVPY9T5hlGdA_rteYlY8XsNtKKHYIIh?usp=sharing
+
+Thư mục Google Drive chứa video quay nhịp 2 (C-008 chạy trọn chuỗi) và nhịp 3 (C-017 bị chặn ở PENDING_APPROVAL), chia sẻ cho bất kỳ ai có đường liên kết.
