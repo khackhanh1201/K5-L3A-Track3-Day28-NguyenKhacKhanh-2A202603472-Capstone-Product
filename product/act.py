@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from logix.tools import ToolTimeout
 
-MAX_ATTEMPTS = 2
+MAX_ATTEMPTS = 3   # đứt trước hay sau khi ghi đều phải thử lại; khoá giữ nguyên nên không trùng
 
 
 def idempotency_key(case_id: str, decision: dict) -> str:
@@ -20,10 +20,13 @@ def execute(*, case_id: str, decision: dict, server) -> list[dict]:
     if outcome == "DENY":
         server.close_case(case_id, decision.get("reason", ""))
         return sent
-    for attempt in range(MAX_ATTEMPTS):
+    key = idempotency_key(case_id, decision)
+    for _attempt in range(MAX_ATTEMPTS):
         req = {"case_id": case_id, "order_id": decision["order_id"], "amount": decision["amount"],
                "status": outcome, "approver": None,
-               "idempotency_key": f"{idempotency_key(case_id, decision)}#try{attempt}"}
+               # Mọi lần thử lại gửi CÙNG một khoá: nếu máy chủ đã ghi rồi (đứt sau khi ghi)
+               # thì nó trả lại phiếu cũ thay vì ghi phiếu thứ hai.
+               "idempotency_key": key}
         sent.append(dict(req))
         try:
             server.create_ticket(req)
